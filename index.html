@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternTrack — Internship Application CRM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>InternTrack</h1>
+        <p class="subtitle">Track applications, follow-ups, and response rates.</p>
+      </div>
+      <div class="header-actions">
+        <button id="demoBtn" class="btn btn-secondary">Load Demo Data</button>
+        <button id="clearBtn" class="btn btn-danger-outline">Clear All</button>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Applied</span>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Interviews</span>
+        <strong id="statInterviews">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Offers</span>
+        <strong id="statOffers">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Response Rate</span>
+        <strong id="statRate">0%</strong>
+      </div>
+    </section>
+
+    <!-- Add Application Form -->
+    <section class="card">
+      <h2>Add Application</h2>
+      <form id="appForm" class="form-grid">
+        <input type="text" id="company" placeholder="Company (e.g., Razorpay)" required />
+        <input type="text" id="role" placeholder="Role (e.g., Web Dev Intern)" required />
+        <select id="platform">
+          <option value="Wellfound">Wellfound</option>
+          <option value="Internshala">Internshala</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Company Site">Company Site</option>
+          <option value="Cold DM">Cold DM</option>
+        </select>
+        <select id="status">
+          <option value="Applied">Applied</option>
+          <option value="Assignment">Assignment</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <input type="url" id="link" placeholder="Job link (optional)" />
+        <button type="submit" class="btn btn-primary">+ Add Entry</button>
+      </form>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search by company or role..." />
+      <select id="filterStatus">
+        <option value="All">All Statuses</option>
+        <option value="Applied">Applied</option>
+        <option value="Assignment">Assignment</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </section>
+
+    <!-- Applications List -->
+    <section id="appList" class="app-list"></section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
