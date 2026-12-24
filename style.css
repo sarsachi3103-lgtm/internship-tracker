@@ -234,3 +234,19 @@ input:focus, select:focus {
   border-radius: 10px;
   color: var(--muted);
 }
+/* Chart Section */
+.chart-card h2 {
+  margin-bottom: 0.75rem;
+}
+
+.chart-wrap {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.chart-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1.25rem 0;
+}
