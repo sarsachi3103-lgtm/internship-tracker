@@ -39,6 +39,7 @@ function updateStats() {
   document.getElementById("statInterviews").textContent = interviews;
   document.getElementById("statOffers").textContent = offers;
   document.getElementById("statRate").textContent = `${rate}%`;
+  renderChart();
 }
 
 function renderList() {
@@ -200,6 +201,67 @@ clearBtn.addEventListener("click", () => {
     renderList();
   }
 });
+let statusChart = null;
 
+function renderChart() {
+  if (typeof Chart === "undefined") return;
+
+  const chartWrap = document.getElementById("chartWrap");
+  const chartEmpty = document.getElementById("chartEmpty");
+
+  if (applications.length === 0) {
+    chartWrap.style.display = "none";
+    chartEmpty.style.display = "block";
+    if (statusChart) {
+      statusChart.destroy();
+      statusChart = null;
+    }
+    return;
+  }
+
+  chartWrap.style.display = "block";
+  chartEmpty.style.display = "none";
+
+  const labels = ["Applied", "Assignment", "Interview", "Offer", "Rejected"];
+  const counts = labels.map(
+    (label) => applications.filter((a) => a.status === label).length
+  );
+
+  const ctx = document.getElementById("statusChart").getContext("2d");
+
+  // Clear previous chart instance before drawing the updated one
+  if (statusChart) {
+    statusChart.destroy();
+  }
+
+  statusChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          data: counts,
+          backgroundColor: [
+            "#3b82f6",
+            "#eab308",
+            "#a855f7",
+            "#22c55e",
+            "#ef4444",
+          ],
+          borderWidth: 2,
+          borderColor: "#ffffff",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: "bottom",
+        },
+      },
+    },
+  });
+}
 // Initial render
 renderList();
