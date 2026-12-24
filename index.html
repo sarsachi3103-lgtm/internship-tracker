@@ -38,6 +38,16 @@
         <strong id="statRate">0%</strong>
       </div>
     </section>
+    <!-- Status Breakdown Chart -->
+    <section class="card chart-card">
+    <h2>Application Breakdown</h2>
+    <p id="chartEmpty" class="chart-empty">
+    Add an application or click Load Demo Data to see your chart.
+    </p>
+    <div class="chart-wrap" id="chartWrap">
+      <canvas id="statusChart"></canvas>
+    </div>
+    </section>
 
     <!-- Add Application Form -->
     <section class="card">
@@ -80,7 +90,10 @@
     <!-- Applications List -->
     <section id="appList" class="app-list"></section>
   </div>
-
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
   <script src="script.js"></script>
 </body>
 </html>
